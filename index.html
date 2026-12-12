@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C Compiler by TechDivora — Mobile C IDE &amp; Privacy Policy</title>
+  <meta
+    name="description"
+    content="C Compiler by TechDivora is a mobile C programming IDE for Android featuring syntax highlighting, multi-file workspace, interactive terminal input, 13 example categories, tutorials, and online GCC execution."
+  />
+  <meta name="theme-color" content="#0b0f17" />
+
+  <!-- Favicon (Preserved Base64 Logo) -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="data:image/png;base64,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"
+  />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       Design Tokens & Base Reset
+       ========================================================================== */
+    :root {
+      --bg: #0b0f17;
+      --bg-alt: #0e131e;
+      --surface: #131924;
+      --surface-elevated: #1a2232;
+      --surface-hover: #202a3d;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.25);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --secondary: #06b6d4;
+      --secondary-soft: rgba(6, 182, 212, 0.14);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --warning: #f59e0b;
+      --radius-sm: 8px;
+      --radius: 14px;
+      --radius-lg: 18px;
+      --max-width: 1160px;
+      --nav-height: 68px;
+      --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
+      --shadow-card: 0 4px 20px -4px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: #67e8f9;
+      text-decoration: underline;
+    }
+
+    code, pre {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    section, [id] {
+      scroll-margin-top: calc(var(--nav-height) + 20px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       Scroll Progress Bar
+       ========================================================================== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      z-index: 200;
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       Navigation Bar & Mobile Drawer
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      height: var(--nav-height);
+      background: rgba(11, 15, 23, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--surface-elevated);
+      text-decoration: none;
+    }
+
+    .nav-links a.nav-cta {
+      color: #ffffff;
+      background: var(--primary);
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    .nav-links a.nav-cta:hover,
+    .nav-links a.nav-cta.active {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    /* Mobile Hamburger Button */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .menu-toggle:hover {
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: rgba(15, 21, 32, 0.98);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 22px;
+      z-index: 140;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer-links a {
+      display: block;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    .mobile-drawer-links a:hover,
+    .mobile-drawer-links a.active {
+      background: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    .mobile-drawer-links a.nav-cta {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: center;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       Hero Section
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 68px 0 48px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse 65% 55% at 85% 15%, rgba(59, 130, 246, 0.16), transparent 60%),
+        radial-gradient(ellipse 50% 45% at 10% 85%, rgba(6, 182, 212, 0.12), transparent 60%),
+        var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      color: #93c5fd;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--secondary);
+      box-shadow: 0 0 8px var(--secondary);
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(30px, 4.2vw, 46px);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .hero-desc {
+      margin: 0 0 26px;
+      color: var(--text-muted);
+      font-size: 16.5px;
+      max-width: 560px;
+      line-height: 1.65;
+    }
+
+    .hero-desc strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14.5px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 12px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--secondary);
+      transform: none;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(19, 25, 36, 0.85);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 7px;
+    }
+
+    /* ==========================================================================
+       Interactive Mobile IDE Preview Mockup
+       ========================================================================== */
+    .ide-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .ide-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .ide-left-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ide-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .ide-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .ide-dots span:nth-child(1) { background: #ef4444; }
+    .ide-dots span:nth-child(2) { background: #f59e0b; }
+    .ide-dots span:nth-child(3) { background: #22c55e; }
+
+    .ide-compiler-select {
+      background: var(--bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-family: "Inter", sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .ide-compiler-select:focus {
+      border-color: var(--primary);
+    }
+
+    .ide-run-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 7px;
+      border: none;
+      background: var(--success);
+      color: #052e16;
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .ide-run-btn:hover {
+      background: #4ade80;
+    }
+
+    .ide-run-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ide-run-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .ide-tabs {
+      display: flex;
+      align-items: center;
+      background: #101520;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .ide-tab {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      padding: 9px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .ide-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .ide-tab.active {
+      color: var(--text);
+      background: #0a0e15;
+      border-bottom-color: var(--primary);
+    }
+
+    .ide-editor-wrap {
+      display: flex;
+      background: #0a0e15;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.8px;
+      line-height: 1.62;
+      overflow-x: auto;
+      min-height: 188px;
+    }
+
+    .ide-gutter {
+      padding: 14px 12px;
+      text-align: right;
+      color: #475569;
+      user-select: none;
+      border-right: 1px solid rgba(148, 163, 184, 0.08);
+      background: #0c1018;
+      flex-shrink: 0;
+    }
+
+    .ide-code {
+      margin: 0;
+      padding: 14px 16px;
+      color: #e2e8f0;
+      flex: 1;
+    }
+
+    .tok-kw { color: #ff7b72; }
+    .tok-inc { color: #a5d6ff; }
+    .tok-fn { color: #d2a8ff; }
+    .tok-str { color: #7ee787; }
+    .tok-num { color: #79c0ff; }
+    .tok-cm { color: #64748b; font-style: italic; }
+
+    .ide-terminal {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: #080b11;
+      font-size: 12.2px;
+    }
+
+    .ide-term-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ide-term-label {
+      color: var(--success);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ide-term-meta {
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+    }
+
+    .ide-term-output {
+      margin: 0;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      font-family: "JetBrains Mono", monospace;
+      line-height: 1.5;
+    }
+
+    /* Trust / Highlights Strip */
+    .trust-strip {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(19, 25, 36, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .trust-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-soft);
+      color: #60a5fa;
+      flex-shrink: 0;
+    }
+
+    .trust-icon.cyan {
+      background: var(--secondary-soft);
+      color: #22d3ee;
+    }
+
+    .trust-icon.green {
+      background: var(--success-soft);
+      color: #4ade80;
+    }
+
+    .trust-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .trust-sub {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       General Sections & Grids
+       ========================================================================== */
+    section.content-section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section.content-section.alt-bg {
+      background: var(--bg-alt);
+    }
+
+    .section-head {
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 680px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: #161d2b;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .card code {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 12.5px;
+      color: #93c5fd;
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      background: var(--primary-soft);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+    }
+
+    .icon-box.cyan {
+      background: var(--secondary-soft);
+      color: #22d3ee;
+      border-color: rgba(6, 182, 212, 0.25);
+    }
+
+    .use-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* ==========================================================================
+       Privacy Policy Section (Google Play Ready Layout)
+       ========================================================================== */
+    .policy-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      margin-bottom: 28px;
+    }
+
+    .policy-meta-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      font-size: 13.8px;
+    }
+
+    .policy-meta-items strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .policy-meta-items span {
+      color: var(--text-muted);
+    }
+
+    .policy-meta-items code {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 12.5px;
+      color: #93c5fd;
+    }
+
+    .btn-print {
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--surface-hover);
+    }
+
+    .policy-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .policy-toc {
+      position: sticky;
+      top: calc(var(--nav-height) + 20px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .policy-toc-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+      padding-left: 8px;
+    }
+
+    .policy-toc nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .policy-toc a {
+      font-size: 13.2px;
+      color: var(--text-muted);
+      padding: 7px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+      line-height: 1.35;
+    }
+
+    .policy-toc a:hover {
+      background: var(--surface-elevated);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .policy-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+    }
+
+    .policy-card h3 {
+      margin: 0 0 12px;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .policy-card p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .policy-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-card ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+
+    .policy-card li {
+      margin-bottom: 8px;
+    }
+
+    .policy-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-card strong {
+      color: var(--text);
+    }
+
+    .policy-card code {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 12.5px;
+      color: #93c5fd;
+    }
+
+    /* Contact Card Accent */
+    .contact-card {
+      border-color: rgba(59, 130, 246, 0.32);
+      background: linear-gradient(135deg, rgba(19, 25, 36, 0.98), rgba(26, 34, 50, 0.92));
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--success);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.visible {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    footer {
+      padding: 40px 0 48px;
+      color: var(--text-muted);
+      font-size: 13.8px;
+      background: #080b11;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .footer-brand code {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 12px;
+      color: #93c5fd;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .back-to-top:hover {
+      background: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .trust-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .policy-layout {
+        grid-template-columns: 1fr;
+      }
+      .policy-toc {
+        position: static;
+      }
+      .policy-toc nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .policy-toc a {
+        background: var(--surface-elevated);
+        font-size: 12.5px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .hero {
+        padding: 44px 0 36px;
+      }
+      section.content-section {
+        padding: 52px 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+      .grid-3,
+      .grid-2,
+      .trust-strip {
+        grid-template-columns: 1fr;
+      }
+      .policy-card {
+        padding: 20px;
+      }
+    }
+
+    /* ==========================================================================
+       Print Styles (Clean Legal Document Output)
+       ========================================================================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .navbar,
+      .scroll-progress,
+      .mobile-drawer,
+      .hero,
+      #features,
+      #uses,
+      .policy-toc,
+      .btn-print,
+      .contact-actions,
+      .back-to-top,
+      .footer-links {
+        display: none !important;
+      }
+      section.content-section {
+        padding: 0 !important;
+        border: none !important;
+      }
+      .policy-layout {
+        display: block !important;
+      }
+      .policy-meta,
+      .policy-card {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        color: #111827 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .policy-card h3,
+      .policy-card strong,
+      .policy-meta strong,
+      h2 {
+        color: #000000 !important;
+      }
+      .policy-card p,
+      .policy-card li,
+      .section-sub,
+      .policy-meta span {
+        color: #1f2937 !important;
+      }
+      .policy-card code,
+      .policy-meta code {
+        background: #f3f4f6 !important;
+        color: #111827 !important;
+        border-color: #d1d5db !important;
+      }
+      footer {
+        background: #ffffff !important;
+        color: #374151 !important;
+        padding: 20px 0 0 !important;
+        border-top: 1px solid #d1d5db;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">
+        <img
+          alt="C Compiler by TechDivora Logo"
+          src="data:image/png;base64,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"
+        />
+        <div class="brand-text">
+          <span class="brand-title">C Compiler</span>
+          <span class="brand-sub">by TechDivora</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#features">Features</a>
+        <a href="#uses">Uses</a>
+        <a href="#privacy" class="nav-cta">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-links">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#features" class="mobile-link">Features</a>
+      <a href="#uses" class="mobile-link">Uses</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <a href="#privacy" class="mobile-link nav-cta">Privacy Policy</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ========================================================================
+         1. Hero Section
+         ======================================================================== -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              Android C Programming IDE &bull; com.Techdivora.c_compiler
+            </div>
+            <h1>Write, Compile &amp; Run C Programs Anywhere on Android</h1>
+            <p class="hero-desc">
+              <strong>C Compiler</strong> by TechDivora is a fast, clean mobile C IDE with syntax highlighting,
+              a private multi-file workspace, interactive terminal input, 13 example categories, guided tutorials,
+              and encrypted online GCC compilation.
+            </p>
+            <div class="hero-actions">
+              <a href="#features" class="btn btn-primary">Explore Features</a>
+              <a href="#privacy" class="btn btn-outline">Read Privacy Policy</a>
+              <a href="mailto:techdivora@gmail.com" class="btn btn-ghost">Contact Developer &rarr;</a>
+            </div>
+            <div class="pill-row">
+              <span class="pill">C89 / C99 / C11 / C17</span>
+              <span class="pill">Judge0 CE (GCC 14.1)</span>
+              <span class="pill">Wandbox (GCC 13.2)</span>
+              <span class="pill">Compiler Explorer (GCC 14.2)</span>
+              <span class="pill">Ad-Free Code Editor</span>
+            </div>
+          </div>
+
+          <!-- Interactive Mobile IDE Preview Mockup -->
+          <div class="ide-card" aria-label="Interactive C Compiler IDE preview">
+            <div class="ide-topbar">
+              <div class="ide-left-bar">
+                <div class="ide-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <select id="compilerSelect" class="ide-compiler-select" aria-label="Select GCC compiler provider">
+                  <option value="Judge0 CE • GCC 14.1">Judge0 CE • GCC 14.1</option>
+                  <option value="Wandbox • GCC 13.2">Wandbox • GCC 13.2</option>
+                  <option value="Compiler Explorer • GCC 14.2">Compiler Explorer • GCC 14.2</option>
+                </select>
+              </div>
+              <button type="button" id="runBtn" class="ide-run-btn" aria-label="Simulate compiling and running C code">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Run
+              </button>
+            </div>
+
+            <div class="ide-tabs" role="tablist" aria-label="Sample C files">
+              <button type="button" class="ide-tab active" role="tab" aria-selected="true" data-file="main.c">main.c</button>
+              <button type="button" class="ide-tab" role="tab" aria-selected="false" data-file="pointers.c">pointers.c</button>
+              <button type="button" class="ide-tab" role="tab" aria-selected="false" data-file="bubble_sort.c">bubble_sort.c</button>
+            </div>
+
+            <div class="ide-editor-wrap">
+              <div class="ide-gutter" id="ideGutter" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6<br />7<br />8</div>
+              <pre class="ide-code"><code id="ideCode"></code></pre>
+            </div>
+
+            <div class="ide-terminal" aria-live="polite">
+              <div class="ide-term-header">
+                <span class="ide-term-label" id="termStatus">Run Terminal Output</span>
+                <span class="ide-term-meta" id="termMeta">-std=c17 -Wall -Wextra</span>
+              </div>
+              <pre class="ide-term-output" id="termOutput">Sum = 42
+Process exited with code 0</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Item Trust & Highlights Strip -->
+        <div class="trust-strip" aria-label="Key highlights">
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <line x1="17" y1="11" x2="23" y2="11"></line>
+              </svg>
+            </div>
+            <div class="trust-text">
+              No Account Needed
+              <span class="trust-sub">Code instantly without sign-in</span>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <div class="trust-text">
+              100% HTTPS Encrypted
+              <span class="trust-sub">Secure online compilation</span>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon cyan">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+              </svg>
+            </div>
+            <div class="trust-text">
+              3 GCC 13/14 Engines
+              <span class="trust-sub">Judge0, Wandbox &amp; Godbolt</span>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <div class="trust-text">
+              Ad-Free Code Editor
+              <span class="trust-sub">Zero distractions while coding</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         2. App Features Section
+         ======================================================================== -->
+    <section id="features" class="content-section alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">App Features</div>
+          <h2>Built for Productive C Coding on Mobile</h2>
+          <p class="section-sub">
+            Everything you need to draft, organize, format, compile, and test C programs from your Android device.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Smart C Code Editor</h3>
+            <p>
+              Multiple syntax themes, JetBrains Mono typography, line numbers, auto-closing brackets and quotes,
+              find &amp; replace, undo/redo history, C code formatter, and keyword/symbol suggestions.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box cyan" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </div>
+            <h3>Interactive Run Terminal</h3>
+            <p>
+              Dedicated terminal screen for programs using <code>scanf</code>, <code>getchar</code>, and standard input
+              (<code>stdin</code>), plus compile-only syntax checking (<code>-fsyntax-only</code>) and clickable GCC diagnostics.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+              </svg>
+            </div>
+            <h3>3 Online GCC Providers</h3>
+            <p>
+              Switch anytime between Judge0 CE (GCC 14.1.0), Wandbox (GCC 13.2.0), and Compiler Explorer (GCC 14.2.0)
+              over HTTPS, with <code>-Wall -Wextra</code>, <code>-O2</code>, timeout control, and connection testing.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box cyan" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3>Private Multi-File Workspace</h3>
+            <p>
+              Create and organize <code>.c</code> and <code>.h</code> files into folders on your device with auto-save
+              drafts, compilation history, SAF file import/export, and one-tap source sharing.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3>13 Example Categories &amp; Guides</h3>
+            <p>
+              Browse ready-to-run examples and C tutorials spanning basics, loops, arrays, pointers, strings,
+              structures, file handling, searching &amp; sorting, data structures, and algorithms.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box cyan" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <h3>Customizable &amp; Distraction-Free</h3>
+            <p>
+              Choose Dark, Light, or System theme, tune editor font size (11–24 pt), tab size (2/4/8), and word wrap.
+              The code editor stays completely ad-free while you write and compile.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         3. Uses & Audience Section
+         ======================================================================== -->
+    <section id="uses" class="content-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Uses &amp; Audience</div>
+          <h2>How Developers &amp; Learners Use C Compiler</h2>
+          <p class="section-sub">
+            Designed to fit coursework, practice sessions, interview prep, and quick portable C checks.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="use-badge">01</div>
+            <h3>Students &amp; C Programming Beginners</h3>
+            <p>
+              Practice classroom exercises on pointers, arrays, loops, recursion, and file I/O directly on your phone.
+              Open curated examples into the editor and inspect clear GCC warnings and line diagnostics.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="use-badge">02</div>
+            <h3>Technical Interview &amp; Algorithm Prep</h3>
+            <p>
+              Test sorting algorithms, binary search, stacks, queues, and linked-list logic whenever you have a spare
+              minute, using real GCC 13/14 compilers and configurable <code>-O2</code> optimization.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="use-badge">03</div>
+            <h3>Offline Drafting &amp; Quick Prototyping</h3>
+            <p>
+              Write and format <code>.c</code> and <code>.h</code> files offline in your private local workspace with
+              automatic draft saving, then compile and verify output whenever you are online.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="use-badge">04</div>
+            <h3>Easy File Sharing &amp; Study Collaboration</h3>
+            <p>
+              Import existing <code>.c</code> or <code>.h</code> files from device storage using Android's file picker,
+              export finished programs, or share clean source snippets with classmates and instructors.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4. Privacy Policy Section
+         ======================================================================== -->
+    <section id="privacy" class="content-section alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Legal &amp; Transparency</div>
+          <h2>Privacy Policy — C Compiler</h2>
+          <p class="section-sub">
+            This Privacy Policy explains what C Compiler stores locally on your device, what is sent when compiling
+            programs online, and how advertisements and regional consent preferences work.
+          </p>
+        </div>
+
+        <div class="policy-meta">
+          <div class="policy-meta-items">
+            <div><strong>App Name:</strong> <span>C Compiler</span></div>
+            <div><strong>Developer:</strong> <span>TechDivora</span></div>
+            <div><strong>Package ID:</strong> <span><code>com.Techdivora.c_compiler</code></span></div>
+            <div><strong>Effective Date:</strong> <span>December 2026</span></div>
+          </div>
+          <button type="button" class="btn-print" onclick="window.print()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Print Policy
+          </button>
+        </div>
+
+        <div class="policy-layout">
+          <!-- Sticky Table of Contents -->
+          <aside class="policy-toc" aria-label="Privacy Policy Table of Contents">
+            <p class="policy-toc-title">On This Page</p>
+            <nav>
+              <a href="#policy-1">1. Overview &amp; No Account</a>
+              <a href="#policy-2">2. Local Device Storage</a>
+              <a href="#policy-3">3. Online Compilation</a>
+              <a href="#policy-4">4. File Import &amp; Sharing</a>
+              <a href="#policy-5">5. Ads &amp; Consent (AdMob)</a>
+              <a href="#policy-6">6. Android Permissions</a>
+              <a href="#policy-7">7. Children &amp; Updates</a>
+              <a href="#contact">8. Contact</a>
+            </nav>
+          </aside>
+
+          <!-- Main Legal Cards -->
+          <div class="policy-stack">
+            <article class="policy-card" id="policy-1">
+              <h3>1. Overview &amp; No Account Required</h3>
+              <p>
+                TechDivora built <strong>C Compiler</strong> as a mobile C programming IDE for Android. You can write,
+                manage, and compile C programs without creating an account or signing in.
+              </p>
+              <p>
+                TechDivora does not operate user-tracking servers and does not collect your name, email address,
+                contacts, precise location, camera, or microphone data.
+              </p>
+            </article>
+
+            <article class="policy-card" id="policy-2">
+              <h3>2. Data Stored Locally on Your Device</h3>
+              <ul>
+                <li>
+                  <strong>Source Files &amp; Workspace:</strong> Your <code>.c</code> and <code>.h</code> files, project
+                  folders, and unsaved editor drafts are stored locally in the app's private workspace directory
+                  (<code>c_workspace</code>) on your device.
+                </li>
+                <li>
+                  <strong>Preferences &amp; History:</strong> Editor and compiler preferences (appearance theme, syntax
+                  theme, font size and family, tab size, auto-save, line numbers, word wrap, bracket auto-close, code
+                  suggestions, C standard, compiler warnings/optimization, execution timeout, and selected compiler
+                  provider), along with recent files and compilation history, are stored locally via
+                  <code>SharedPreferences</code>. You can clear recent files and compilation history anytime in
+                  <strong>Settings &rarr; Storage &amp; History</strong>.
+                </li>
+                <li>
+                  <strong>Android Auto Backup:</strong> Standard Android backup (<code>allowBackup="true"</code>) may
+                  back up local app data to your Google Drive account if enabled in your Android system settings.
+                </li>
+              </ul>
+            </article>
+
+            <article class="policy-card" id="policy-3">
+              <h3>3. Online Compilation &amp; Connection Checks</h3>
+              <p>
+                When you tap <strong>Compile</strong> or <strong>Run</strong>, the app transmits only:
+              </p>
+              <ul>
+                <li>Your active C source code,</li>
+                <li>Selected compiler flags (for example, <code>-std=c17 -Wall -Wextra</code>), and</li>
+                <li>Any standard input (<code>stdin</code>) text you provide during execution.</li>
+              </ul>
+              <p>
+                This data is sent over encrypted <strong>HTTPS</strong> (<code>usesCleartextTraffic="false"</code>) to
+                the third-party online compiler provider you select in <strong>Settings</strong>:
+              </p>
+              <ul>
+                <li><strong>Judge0 CE</strong> (<code>https://ce.judge0.com</code>) — GCC 14.1.0 sandbox</li>
+                <li><strong>Wandbox</strong> (<code>https://wandbox.org</code>) — GCC 13.2.0 sandbox</li>
+                <li><strong>Compiler Explorer</strong> (<code>https://godbolt.org</code>) — GCC 14.2.0 sandbox</li>
+              </ul>
+              <p>
+                When you tap <strong>Test Compiler Connection</strong> in Settings, the app sends only a lightweight HTTPS
+                reachability request to verify connectivity with the selected provider. Submitted source code is subject to
+                the respective provider's privacy and service terms.
+              </p>
+            </article>
+
+            <article class="policy-card" id="policy-4">
+              <h3>4. File Import, Export &amp; Sharing</h3>
+              <ul>
+                <li>
+                  <strong>Import &amp; Export:</strong> Importing and exporting <code>.c</code> or <code>.h</code> files
+                  uses the <strong>Android Storage Access Framework (SAF)</strong>, so the app only accesses the specific
+                  files you explicitly select or save.
+                </li>
+                <li>
+                  <strong>Share Source Code:</strong> When you choose <strong>Share Source</strong> or
+                  <strong>Share Source Code</strong>, a temporary copy of that file is written to the app's temporary
+                  cache directory and passed to the Android system share sheet so you can share it with an app of your
+                  choice.
+                </li>
+              </ul>
+            </article>
+
+            <article class="policy-card" id="policy-5">
+              <h3>5. Advertisements &amp; Consent (Google AdMob / UMP)</h3>
+              <ul>
+                <li>
+                  <strong>Ad Placements:</strong> C Compiler uses the <strong>Google Mobile Ads SDK (AdMob)</strong> to
+                  display Banner ads (Home and Settings), Native Advanced ads (Projects, C Examples, and Tutorials), and
+                  Interstitial ads (when opening Run output or completing supported actions).
+                </li>
+                <li>
+                  <strong>Ad-Free Coding &amp; Compilation:</strong> Advertisements are never shown inside the code
+                  editor or while typing, editing, saving, searching, or during active compilation.
+                </li>
+                <li>
+                  <strong>Data Processed by Google AdMob:</strong> Subject to your consent choices, Google Mobile Ads SDK
+                  may automatically process device and ad-interaction signals, such as the
+                  <strong>Android Advertising ID (<code>AD_ID</code>)</strong>, IP address (for coarse geolocation and
+                  fraud prevention), app interaction events, and crash/diagnostic metrics, to serve, measure, and protect
+                  advertisements.
+                </li>
+                <li>
+                  <strong>User Messaging Platform (UMP) Consent:</strong> Where required by applicable regional privacy
+                  regulations (such as EEA/UK GDPR or US state privacy laws), the app presents Google's UMP consent form
+                  before requesting ads. When privacy options are required in your region, you can update your preferences
+                  anytime in <strong>Settings &rarr; About &amp; Privacy &rarr; Ad Privacy &amp; Consent</strong>.
+                </li>
+                <li>
+                  <strong>Google Privacy Information:</strong> Learn more about how Google uses data from apps using AdMob
+                  at
+                  <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">
+                    policies.google.com/technologies/ads
+                  </a>.
+                </li>
+              </ul>
+            </article>
+
+            <article class="policy-card" id="policy-6">
+              <h3>6. Android Permissions</h3>
+              <p>The app uses only:</p>
+              <ul>
+                <li>
+                  <code>android.permission.INTERNET</code> — required for online HTTPS compilation and advertisement
+                  loading.
+                </li>
+                <li>
+                  <code>com.google.android.gms.permission.AD_ID</code> (merged by the Google Mobile Ads SDK) — used by
+                  AdMob for advertising measurement and fraud prevention in accordance with your consent choices and
+                  Android system ad preferences.
+                </li>
+              </ul>
+              <p>
+                C Compiler does not request <code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code>,
+                <code>MANAGE_EXTERNAL_STORAGE</code>, camera, microphone, contacts, or location permissions.
+              </p>
+            </article>
+
+            <article class="policy-card" id="policy-7">
+              <h3>7. Children's Privacy &amp; Policy Updates</h3>
+              <p>
+                C Compiler is a general-audience programming tool and is not directed to children under 13 (or the minimum
+                age required in your jurisdiction). We do not knowingly collect personal information from children. We may
+                update this Privacy Policy from time to time when app features or legal requirements change.
+              </p>
+            </article>
+
+            <article class="policy-card contact-card" id="contact">
+              <h3>8. Contact</h3>
+              <p>
+                For privacy questions, support requests, or feedback regarding <strong>C Compiler</strong>, please contact
+                <strong>TechDivora</strong> at <a href="mailto:techdivora@gmail.com">techdivora@gmail.com</a>.
+              </p>
+              <div class="contact-actions">
+                <a href="mailto:techdivora@gmail.com" class="btn btn-primary">Email TechDivora</a>
+                <button type="button" id="copyEmailBtn" class="btn btn-outline">Copy Email Address</button>
+                <span id="copyFeedback" class="copy-feedback" role="status" aria-live="polite">Copied to clipboard!</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       5. Professional Footer
+       ======================================================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          alt="C Compiler Logo"
+          src="data:image/png;base64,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"
+        />
+        <div>
+          <strong>C Compiler</strong> by TechDivora &bull; Package: <code>com.Techdivora.c_compiler</code> &bull; &copy; 2026 TechDivora
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#uses">Uses</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="mailto:techdivora@gmail.com">techdivora@gmail.com</a>
+        <button type="button" class="back-to-top" id="backToTop" aria-label="Scroll back to top">
+          &uarr; Top
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       Interactive JavaScript (IDE Preview, Navigation, Scroll Progress, Copy)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. Interactive Mobile IDE Preview
+         ---------------------------------------------------------------------- */
+      const sampleFiles = {
+        "main.c": {
+          lines: 8,
+          code: `<span class="tok-kw">#include</span> <span class="tok-inc">&lt;stdio.h&gt;</span>
+
+<span class="tok-kw">int</span> <span class="tok-fn">main</span>(<span class="tok-kw">void</span>) {
+    <span class="tok-kw">int</span> a = <span class="tok-num">12</span>, b = <span class="tok-num">30</span>;
+    <span class="tok-cm">// Compile &amp; run interactively</span>
+    <span class="tok-fn">printf</span>(<span class="tok-str">"Sum = %d\\n"</span>, a + b);
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}`,
+          output: "Sum = 42\nProcess exited with code 0",
+          time: "0.014s"
+        },
+        "pointers.c": {
+          lines: 9,
+          code: `<span class="tok-kw">#include</span> <span class="tok-inc">&lt;stdio.h&gt;</span>
+
+<span class="tok-kw">int</span> <span class="tok-fn">main</span>(<span class="tok-kw">void</span>) {
+    <span class="tok-kw">int</span> value = <span class="tok-num">100</span>;
+    <span class="tok-kw">int</span> *ptr = &amp;value;
+    *ptr += <span class="tok-num">28</span>;
+    <span class="tok-fn">printf</span>(<span class="tok-str">"Value = %d (via pointer)\\n"</span>, *ptr);
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}`,
+          output: "Value = 128 (via pointer)\nProcess exited with code 0",
+          time: "0.018s"
+        },
+        "bubble_sort.c": {
+          lines: 11,
+          code: `<span class="tok-kw">#include</span> <span class="tok-inc">&lt;stdio.h&gt;</span>
+
+<span class="tok-kw">int</span> <span class="tok-fn">main</span>(<span class="tok-kw">void</span>) {
+    <span class="tok-kw">int</span> arr[] = {<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">7</span>, <span class="tok-num">1</span>, <span class="tok-num">5</span>};
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; <span class="tok-num">4</span>; i++)
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> j = <span class="tok-num">0</span>; j &lt; <span class="tok-num">4</span> - i; j++)
+            <span class="tok-kw">if</span> (arr[j] &gt; arr[j + <span class="tok-num">1</span>]) {
+                <span class="tok-kw">int</span> t = arr[j]; arr[j] = arr[j + <span class="tok-num">1</span>]; arr[j + <span class="tok-num">1</span>] = t;
+            }
+    <span class="tok-fn">printf</span>(<span class="tok-str">"Sorted: 1 3 5 7 9\\n"</span>);
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}`,
+          output: "Sorted: 1 3 5 7 9\nProcess exited with code 0",
+          time: "0.021s"
+        }
+      };
+
+      let activeFile = "main.c";
+      const ideCodeEl = document.getElementById("ideCode");
+      const ideGutterEl = document.getElementById("ideGutter");
+      const termOutputEl = document.getElementById("termOutput");
+      const termStatusEl = document.getElementById("termStatus");
+      const termMetaEl = document.getElementById("termMeta");
+      const compilerSelect = document.getElementById("compilerSelect");
+      const runBtn = document.getElementById("runBtn");
+      const tabs = document.querySelectorAll(".ide-tab");
+
+      function renderFile(filename) {
+        const file = sampleFiles[filename];
+        if (!file) return;
+        activeFile = filename;
+        ideCodeEl.innerHTML = file.code;
+
+        let gutterHtml = "";
+        for (let i = 1; i <= file.lines; i++) {
+          gutterHtml += i + (i < file.lines ? "<br />" : "");
+        }
+        ideGutterEl.innerHTML = gutterHtml;
+
+        termStatusEl.textContent = "Run Terminal Output";
+        termStatusEl.style.color = "var(--success)";
+        termMetaEl.textContent = "-std=c17 -Wall -Wextra";
+        termOutputEl.textContent = file.output;
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          tabs.forEach(function (t) {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+          renderFile(tab.getAttribute("data-file"));
+        });
+      });
+
+      runBtn.addEventListener("click", function () {
+        const file = sampleFiles[activeFile];
+        const provider = compilerSelect.value;
+        runBtn.disabled = true;
+        termStatusEl.textContent = "Compiling over HTTPS...";
+        termStatusEl.style.color = "var(--secondary)";
+        termMetaEl.textContent = provider;
+        termOutputEl.textContent = "$ gcc -std=c17 -Wall -Wextra " + activeFile + " -o main && ./main";
+
+        window.setTimeout(function () {
+          termStatusEl.textContent = "Run Terminal Output";
+          termStatusEl.style.color = "var(--success)";
+          termMetaEl.textContent = provider + " • " + file.time;
+          termOutputEl.textContent = file.output;
+          runBtn.disabled = false;
+        }, 420);
+      });
+
+      // Initialize default file
+      renderFile("main.c");
+
+      /* ----------------------------------------------------------------------
+         2. Mobile Navigation Drawer
+         ---------------------------------------------------------------------- */
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+
+      function closeDrawer() {
+        mobileDrawer.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+
+      menuToggle.addEventListener("click", function () {
+        const isOpen = mobileDrawer.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener("click", closeDrawer);
+      });
+
+      /* ----------------------------------------------------------------------
+         3. Scroll Progress Bar & Active Nav Link Highlighting
+         ---------------------------------------------------------------------- */
+      const scrollProgress = document.getElementById("scrollProgress");
+      const navLinks = document.querySelectorAll(".nav-links a[href^='#']");
+      const sections = ["home", "features", "uses", "privacy", "contact"]
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      function updateOnScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        scrollProgress.style.width = progress + "%";
+
+        let currentId = "home";
+        for (let i = 0; i < sections.length; i++) {
+          const rect = sections[i].getBoundingClientRect();
+          if (rect.top <= 140) {
+            currentId = sections[i].id;
+          }
+        }
+
+        navLinks.forEach(function (link) {
+          const href = link.getAttribute("href");
+          if (href === "#" + currentId) {
+            link.classList.add("active");
+          } else {
+            link.classList.remove("active");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateOnScroll, { passive: true });
+      updateOnScroll();
+
+      /* ----------------------------------------------------------------------
+         4. One-Click Copy Email (execCommand for universal compatibility)
+         ---------------------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
+
+      copyEmailBtn.addEventListener("click", function () {
+        const email = "techdivora@gmail.com";
+        const tempInput = document.createElement("textarea");
+        tempInput.value = email;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "absolute";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+
+        try {
+          document.execCommand("copy");
+          copyFeedback.classList.add("visible");
+          window.setTimeout(function () {
+            copyFeedback.classList.remove("visible");
+          }, 2200);
+        } catch (err) {
+          // Graceful no-op if copy is blocked
+        } finally {
+          document.body.removeChild(tempInput);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         5. Smooth Back to Top
+         ---------------------------------------------------------------------- */
+      const backToTop = document.getElementById("backToTop");
+      backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>
