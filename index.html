@@ -6,7 +6,7 @@
   <title>C Compiler by TechDivora — Mobile C IDE &amp; Privacy Policy</title>
   <meta
     name="description"
-    content="C Compiler by TechDivora is a mobile C programming IDE for Android featuring syntax highlighting, multi-file workspace, interactive terminal input, 13 example categories, tutorials, and online GCC execution."
+    content="C Compiler by TechDivora is an offline mobile C programming IDE for Android featuring syntax highlighting, multi-file workspace, interactive terminal input, 13 example categories, tutorials, and built-in TinyCC offline compilation."
   />
   <meta name="theme-color" content="#0b0f17" />
 
@@ -471,21 +471,18 @@
     .ide-dots span:nth-child(2) { background: #f59e0b; }
     .ide-dots span:nth-child(3) { background: #22c55e; }
 
-    .ide-compiler-select {
-      background: var(--bg);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
+    .ide-compiler-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--success-soft);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.32);
       border-radius: 6px;
-      padding: 4px 8px;
+      padding: 4px 9px;
       font-size: 11.5px;
       font-family: "Inter", sans-serif;
       font-weight: 600;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .ide-compiler-select:focus {
-      border-color: var(--primary);
     }
 
     .ide-run-btn {
@@ -1266,7 +1263,7 @@
             <p class="hero-desc">
               <strong>C Compiler</strong> by TechDivora is a fast, clean mobile C IDE with syntax highlighting,
               a private multi-file workspace, interactive terminal input, 13 example categories, guided tutorials,
-              and encrypted online GCC compilation.
+              and 100% offline on-device C compilation powered by TinyCC.
             </p>
             <div class="hero-actions">
               <a href="#features" class="btn btn-primary">Explore Features</a>
@@ -1275,9 +1272,9 @@
             </div>
             <div class="pill-row">
               <span class="pill">C89 / C99 / C11 / C17</span>
-              <span class="pill">Judge0 CE (GCC 14.1)</span>
-              <span class="pill">Wandbox (GCC 13.2)</span>
-              <span class="pill">Compiler Explorer (GCC 14.2)</span>
+              <span class="pill">100% Offline Compiler</span>
+              <span class="pill">Built-in TinyCC (LGPL-2.1)</span>
+              <span class="pill">Isolated :compiler Process</span>
               <span class="pill">Ad-Free Code Editor</span>
             </div>
           </div>
@@ -1289,11 +1286,7 @@
                 <div class="ide-dots" aria-hidden="true">
                   <span></span><span></span><span></span>
                 </div>
-                <select id="compilerSelect" class="ide-compiler-select" aria-label="Select GCC compiler provider">
-                  <option value="Judge0 CE • GCC 14.1">Judge0 CE • GCC 14.1</option>
-                  <option value="Wandbox • GCC 13.2">Wandbox • GCC 13.2</option>
-                  <option value="Compiler Explorer • GCC 14.2">Compiler Explorer • GCC 14.2</option>
-                </select>
+                <span class="ide-compiler-badge" aria-label="Built-in offline TinyCC compiler">Offline &bull; TinyCC</span>
               </div>
               <button type="button" id="runBtn" class="ide-run-btn" aria-label="Simulate compiling and running C code">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1317,7 +1310,7 @@
             <div class="ide-terminal" aria-live="polite">
               <div class="ide-term-header">
                 <span class="ide-term-label" id="termStatus">Run Terminal Output</span>
-                <span class="ide-term-meta" id="termMeta">-std=c17 -Wall -Wextra</span>
+                <span class="ide-term-meta" id="termMeta">-std=c17 -Wall</span>
               </div>
               <pre class="ide-term-output" id="termOutput">Sum = 42
 Process exited with code 0</pre>
@@ -1349,8 +1342,8 @@ Process exited with code 0</pre>
               </svg>
             </div>
             <div class="trust-text">
-              100% HTTPS Encrypted
-              <span class="trust-sub">Secure online compilation</span>
+              100% Offline Compiler
+              <span class="trust-sub">Code never leaves device</span>
             </div>
           </div>
 
@@ -1363,8 +1356,8 @@ Process exited with code 0</pre>
               </svg>
             </div>
             <div class="trust-text">
-              3 GCC 13/14 Engines
-              <span class="trust-sub">Judge0, Wandbox &amp; Godbolt</span>
+              Built-in TinyCC Engine
+              <span class="trust-sub">Isolated :compiler process</span>
             </div>
           </div>
 
@@ -1421,20 +1414,23 @@ Process exited with code 0</pre>
             <h3>Interactive Run Terminal</h3>
             <p>
               Dedicated terminal screen for programs using <code>scanf</code>, <code>getchar</code>, and standard input
-              (<code>stdin</code>), plus compile-only syntax checking (<code>-fsyntax-only</code>) and clickable GCC diagnostics.
+              (<code>stdin</code>), plus compile-only syntax checking and clickable compiler diagnostics.
             </p>
           </article>
 
           <article class="card">
             <div class="icon-box" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
               </svg>
             </div>
-            <h3>3 Online GCC Providers</h3>
+            <h3>Built-in Offline C Compiler</h3>
             <p>
-              Switch anytime between Judge0 CE (GCC 14.1.0), Wandbox (GCC 13.2.0), and Compiler Explorer (GCC 14.2.0)
-              over HTTPS, with <code>-Wall -Wextra</code>, <code>-O2</code>, timeout control, and connection testing.
+              Compile and run C natively on your device using TinyCC (<code>libtcc</code>) inside an isolated Android
+              <code>:compiler</code> process. Works 100% offline with <code>-Wall</code>, C89/C99/C11/C17 standards,
+              timeout control, and local header verification.
             </p>
           </article>
 
@@ -1501,7 +1497,7 @@ Process exited with code 0</pre>
             <h3>Students &amp; C Programming Beginners</h3>
             <p>
               Practice classroom exercises on pointers, arrays, loops, recursion, and file I/O directly on your phone.
-              Open curated examples into the editor and inspect clear GCC warnings and line diagnostics.
+              Open curated examples into the editor and inspect clear compiler warnings and line diagnostics.
             </p>
           </article>
 
@@ -1510,16 +1506,16 @@ Process exited with code 0</pre>
             <h3>Technical Interview &amp; Algorithm Prep</h3>
             <p>
               Test sorting algorithms, binary search, stacks, queues, and linked-list logic whenever you have a spare
-              minute, using real GCC 13/14 compilers and configurable <code>-O2</code> optimization.
+              minute, using the built-in offline TinyCC compiler with fast native on-device execution.
             </p>
           </article>
 
           <article class="card">
             <div class="use-badge">03</div>
-            <h3>Offline Drafting &amp; Quick Prototyping</h3>
+            <h3>Offline Coding &amp; Quick Prototyping</h3>
             <p>
-              Write and format <code>.c</code> and <code>.h</code> files offline in your private local workspace with
-              automatic draft saving, then compile and verify output whenever you are online.
+              Write, format, compile, and run <code>.c</code> and <code>.h</code> files completely offline in your
+              private local workspace with automatic draft saving — no internet connection required.
             </p>
           </article>
 
@@ -1544,8 +1540,8 @@ Process exited with code 0</pre>
           <div class="section-kicker">Legal &amp; Transparency</div>
           <h2>Privacy Policy — C Compiler</h2>
           <p class="section-sub">
-            This Privacy Policy explains what C Compiler stores locally on your device, what is sent when compiling
-            programs online, and how advertisements and regional consent preferences work.
+            This Privacy Policy explains what C Compiler stores locally on your device, how 100% offline on-device
+            compilation works, and how advertisements and regional consent preferences work.
           </p>
         </div>
 
@@ -1573,7 +1569,7 @@ Process exited with code 0</pre>
             <nav>
               <a href="#policy-1">1. Overview &amp; No Account</a>
               <a href="#policy-2">2. Local Device Storage</a>
-              <a href="#policy-3">3. Online Compilation</a>
+              <a href="#policy-3">3. Offline Compilation</a>
               <a href="#policy-4">4. File Import &amp; Sharing</a>
               <a href="#policy-5">5. Ads &amp; Consent (AdMob)</a>
               <a href="#policy-6">6. Android Permissions</a>
@@ -1607,10 +1603,9 @@ Process exited with code 0</pre>
                 <li>
                   <strong>Preferences &amp; History:</strong> Editor and compiler preferences (appearance theme, syntax
                   theme, font size and family, tab size, auto-save, line numbers, word wrap, bracket auto-close, code
-                  suggestions, C standard, compiler warnings/optimization, execution timeout, and selected compiler
-                  provider), along with recent files and compilation history, are stored locally via
-                  <code>SharedPreferences</code>. You can clear recent files and compilation history anytime in
-                  <strong>Settings &rarr; Storage &amp; History</strong>.
+                  suggestions, C standard, compiler warnings/optimization, and execution timeout), along with recent files
+                  and compilation history, are stored locally via <code>SharedPreferences</code>. You can clear recent
+                  files and compilation history anytime in <strong>Settings &rarr; Storage &amp; History</strong>.
                 </li>
                 <li>
                   <strong>Android Auto Backup:</strong> Standard Android backup (<code>allowBackup="true"</code>) may
@@ -1620,28 +1615,19 @@ Process exited with code 0</pre>
             </article>
 
             <article class="policy-card" id="policy-3">
-              <h3>3. Online Compilation &amp; Connection Checks</h3>
+              <h3>3. 100% Offline Compilation (No Code Uploaded)</h3>
               <p>
-                When you tap <strong>Compile</strong> or <strong>Run</strong>, the app transmits only:
+                All C compilation and program execution happen completely <strong>offline</strong> on your device using
+                the built-in <strong>TinyCC</strong> compiler (<code>libtcc</code>) running inside an isolated Android
+                process (<code>:compiler</code>).
               </p>
-              <ul>
-                <li>Your active C source code,</li>
-                <li>Selected compiler flags (for example, <code>-std=c17 -Wall -Wextra</code>), and</li>
-                <li>Any standard input (<code>stdin</code>) text you provide during execution.</li>
-              </ul>
               <p>
-                This data is sent over encrypted <strong>HTTPS</strong> (<code>usesCleartextTraffic="false"</code>) to
-                the third-party online compiler provider you select in <strong>Settings</strong>:
+                Your C source code, compiler flags, and standard input (<code>stdin</code>) are
+                <strong>never uploaded</strong> or sent to any server or third-party compiler service.
               </p>
-              <ul>
-                <li><strong>Judge0 CE</strong> (<code>https://ce.judge0.com</code>) — GCC 14.1.0 sandbox</li>
-                <li><strong>Wandbox</strong> (<code>https://wandbox.org</code>) — GCC 13.2.0 sandbox</li>
-                <li><strong>Compiler Explorer</strong> (<code>https://godbolt.org</code>) — GCC 14.2.0 sandbox</li>
-              </ul>
               <p>
-                When you tap <strong>Test Compiler Connection</strong> in Settings, the app sends only a lightweight HTTPS
-                reachability request to verify connectivity with the selected provider. Submitted source code is subject to
-                the respective provider's privacy and service terms.
+                When you tap <strong>Verify Offline Compiler</strong> in <strong>Settings</strong>, the app checks only
+                the local native compiler library and bundled C header files on your device and makes no network request.
               </p>
             </article>
 
@@ -1702,8 +1688,8 @@ Process exited with code 0</pre>
               <p>The app uses only:</p>
               <ul>
                 <li>
-                  <code>android.permission.INTERNET</code> — required for online HTTPS compilation and advertisement
-                  loading.
+                  <code>android.permission.INTERNET</code> — used only for Google Mobile Ads (AdMob) loading and UMP
+                  consent checks (not used for C compilation).
                 </li>
                 <li>
                   <code>com.google.android.gms.permission.AD_ID</code> (merged by the Google Mobile Ads SDK) — used by
@@ -1835,7 +1821,6 @@ Process exited with code 0</pre>
       const termOutputEl = document.getElementById("termOutput");
       const termStatusEl = document.getElementById("termStatus");
       const termMetaEl = document.getElementById("termMeta");
-      const compilerSelect = document.getElementById("compilerSelect");
       const runBtn = document.getElementById("runBtn");
       const tabs = document.querySelectorAll(".ide-tab");
 
@@ -1853,7 +1838,7 @@ Process exited with code 0</pre>
 
         termStatusEl.textContent = "Run Terminal Output";
         termStatusEl.style.color = "var(--success)";
-        termMetaEl.textContent = "-std=c17 -Wall -Wextra";
+        termMetaEl.textContent = "-std=c17 -Wall";
         termOutputEl.textContent = file.output;
       }
 
@@ -1871,12 +1856,12 @@ Process exited with code 0</pre>
 
       runBtn.addEventListener("click", function () {
         const file = sampleFiles[activeFile];
-        const provider = compilerSelect.value;
+        const provider = "Offline C Compiler (TinyCC)";
         runBtn.disabled = true;
-        termStatusEl.textContent = "Compiling over HTTPS...";
+        termStatusEl.textContent = "Compiling offline...";
         termStatusEl.style.color = "var(--secondary)";
         termMetaEl.textContent = provider;
-        termOutputEl.textContent = "$ gcc -std=c17 -Wall -Wextra " + activeFile + " -o main && ./main";
+        termOutputEl.textContent = "$ tcc -std=c17 -Wall " + activeFile;
 
         window.setTimeout(function () {
           termStatusEl.textContent = "Run Terminal Output";
@@ -1884,7 +1869,7 @@ Process exited with code 0</pre>
           termMetaEl.textContent = provider + " • " + file.time;
           termOutputEl.textContent = file.output;
           runBtn.disabled = false;
-        }, 420);
+        }, 320);
       });
 
       // Initialize default file
